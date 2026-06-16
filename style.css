@@ -1,0 +1,259 @@
+:root {
+    --primary-color: #58cc02;
+    --primary-dark: #46a302;
+    --error-color: #ea2b2b;
+    --text-color: #3c3c3c;
+    --bg-color: #ffffff;
+    --border-color: #e5e5e5;
+    --listen-color: #1cb0f6;
+    --level-btn-color: #ffc800;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f7f7;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    background-color: var(--bg-color);
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    max-height: 750px;
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    overflow: hidden;
+    position: relative;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* شاشة المستويات */
+.welcome-header {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #fff;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.welcome-header h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 28px;
+}
+
+.total-xp {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #ff9600;
+    font-size: 18px;
+}
+
+.levels-grid {
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.level-card {
+    background-color: var(--level-btn-color);
+    border: none;
+    border-bottom: 5px solid #e0b000;
+    color: white;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.1s;
+}
+
+.level-card:active {
+    transform: scale(0.95);
+    border-bottom-width: 0px;
+}
+
+.level-title-text {
+    font-size: 14px;
+    color: var(--text-color);
+    font-weight: bold;
+    margin-top: -5px;
+    text-align: center;
+}
+
+/* شاشة الاختبار والأسئلة */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #afafaf;
+    cursor: pointer;
+}
+
+.progress-bar-container {
+    flex-grow: 1;
+    background-color: var(--border-color);
+    height: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--primary-color);
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.score-container {
+    font-weight: bold;
+    color: #ffc800;
+}
+
+.question-container {
+    padding: 20px;
+    text-align: center;
+}
+
+.question-title {
+    color: #afafaf;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.listen-btn {
+    background-color: var(--listen-color);
+    border: none;
+    border-bottom: 4px solid #1899d6;
+    color: white;
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.prompt-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.options-container {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1;
+}
+
+.option-btn {
+    background-color: #fff;
+    border: 2px solid var(--border-color);
+    border-bottom: 4px solid var(--border-color);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+    text-align: right;
+}
+
+.option-btn.selected {
+    background-color: #ddf4ff;
+    border-color: #84d8ff;
+    color: #1899d6;
+}
+
+.input-container {
+    padding: 0 20px;
+    flex-grow: 1;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.input-container input:focus {
+    border-color: var(--listen-color);
+}
+
+.footer {
+    padding: 20px;
+    border-top: 2px solid var(--border-color);
+    background-color: #fff;
+}
+
+.action-btn {
+    width: 100%;
+    background-color: var(--primary-color);
+    border: none;
+    border-bottom: 4px solid var(--primary-dark);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.feedback-message {
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.feedback-message.correct {
+    background-color: #d7ffb8;
+    color: #58a700;
+}
+
+.feedback-message.incorrect {
+    background-color: #ffdfe0;
+    color: var(--error-color);
+}
+
+.hidden {
+    display: none !important;
+}

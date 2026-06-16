@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق Language - نظام المستويات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="levelsScreen" class="screen">
+            <div class="welcome-header">
+                <h1>تطبيق Language 🚀</h1>
+                <p>اختر المستوى العلمي لتبدأ التعلم اليوم:</p>
+                <div class="total-xp">مجموع نقاطك: <span id="totalXpCount">0</span> XP ⭐</div>
+            </div>
+            
+            <div class="levels-grid" id="levelsGrid">
+                </div>
+        </div>
+
+        <div id="quizScreen" class="screen hidden">
+            <div class="header">
+                <button class="close-btn" onclick="exitToLevels()">✕</button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="score-container">
+                    <span id="xpCount">0</span> XP ⭐
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 class="question-title" id="questionTitle">ترجم هذه الجملة:</h2>
+                <button id="listenBtn" class="listen-btn hidden" onclick="listenToText()">🔊 استمع</button>
+                <div class="prompt-text" id="questionText">---</div>
+            </div>
+
+            <div class="options-container" id="optionsContainer"></div>
+
+            <div class="input-container hidden" id="inputContainer">
+                <input type="text" id="userTextInput" placeholder="اكتب الترجمة أو الجملة هنا..." autocomplete="off">
+            </div>
+
+            <div class="footer">
+                <div id="feedbackMessage" class="feedback-message hidden"></div>
+                <button id="actionBtn" class="action-btn" onclick="checkAnswer()">تحقق من الإجابة</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
